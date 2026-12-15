@@ -7,10 +7,16 @@ on:
   pull_request:
   workflow_dispatch:
 
+# A newer push to the same branch cancels the older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: ROS 2 ${{ matrix.ros_distro }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     container: ros:${{ matrix.ros_distro }}-ros-base
     strategy:
       fail-fast: false
