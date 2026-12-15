@@ -1,0 +1,55 @@
+name: CI
+
+# Builds and tests the package on ROS 2 Jazzy (main target) and Humble.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same branch cancels the older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ROS 2 ${{ matrix.ros_distro }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: ros:${{ matrix.ros_distro }}-ros-base
+    strategy:
+      fail-fast: false
+      matrix:
+        ros_distro: [jazzy, humble]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # The job's working directory is the colcon workspace; packages go in src/.
+      - uses: actions/checkout@v4
+        with:
+          path: src/cr_hand_interfaces
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          rosdep update --rosdistro "$ROS_DISTRO"
+          rosdep install --from-paths src --ignore-src -y --rosdistro "$ROS_DISTRO"
+
+      - name: Build
+        run: |
+          source /opt/ros/$ROS_DISTRO/setup.bash
+          colcon build --event-handlers console_cohesion+
+
+      - name: Test
+        run: |
+          source /opt/ros/$ROS_DISTRO/setup.bash
+          colcon test --event-handlers console_cohesion+
+          colcon test-result --verbose
+
+      - name: Check the messages
+        run: |
+          source install/setup.bash
+          ros2 interface show cr_hand_interfaces/msg/HandCommand
+          ros2 interface show cr_hand_interfaces/msg/HandState

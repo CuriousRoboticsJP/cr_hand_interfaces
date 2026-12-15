@@ -1,8 +1,8 @@
 services:
-  ros2_humble:
+  ros2_jazzy:
     build:
       context: .
-      dockerfile: DockerFile
+      dockerfile: Dockerfile
     privileged: true
     ipc: host
     pid: host
