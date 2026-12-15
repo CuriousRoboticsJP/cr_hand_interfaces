@@ -1,7 +1,7 @@
 {
     "name": "cr_pololu_ros",
     "dockerComposeFile": "./docker-compose.yaml",
-    "service": "ros2_humble",
+    "service": "ros2_jazzy",
     "workspaceFolder": "/root/ros_ws/",
     "customizations": {
         "vscode": {
