@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>Curious Robotics ROS msgs.</description>
   <maintainer email="n.chowchinsung@gmail.com">root</maintainer>
-  <license>TODO: License declaration</license>
+  <license file="LICENSE">Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
   <build_depend>rosidl_default_generators</build_depend>
