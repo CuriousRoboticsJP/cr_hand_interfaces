@@ -1,2 +1,11 @@
 # cr_hand_interfaces
-ROS2 interfaces for the Curious Robotics hand.
+ROS 2 message definitions for the Curious Robotics CR Hand.
+
+* `HandCommand`: target position for the palm and each finger, 0.0 to 1.0 of the servo range.
+* `HandState`: position of the palm and each finger as `sensor_msgs/JointState`.
+
+To build it together with the servo node, follow the quick start in
+[cr_pololu_maestro_servo_node](https://github.com/CuriousRoboticsJP/cr_pololu_maestro_servo_node#quick-start).
+
+## License
+Apache License 2.0, see [LICENSE](LICENSE).
